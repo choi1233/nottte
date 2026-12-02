@@ -20,6 +20,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # 받은 안드로이드 부품을 저장해두고 다음 빌드에 다시 써요(외부 서버 요청을 줄여요).
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: gradle-${{ runner.os }}-
       - run: npm install
       - run: bash scripts/build-android.sh
       - uses: actions/upload-artifact@v4

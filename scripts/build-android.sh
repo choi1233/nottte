@@ -29,5 +29,7 @@ sed -i -E "s/versionCode [0-9]+/versionCode $VC/; s/versionName \"[^\"]*\"/versi
 
 # 6. 웹 파일 넣고 APK 만들기
 npx cap sync android
-cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+cd android && chmod +x gradlew
+# 부품 서버가 잠깐 막히는 경우가 있어서, 실패하면 잠시 쉬었다가 두 번까지 다시 시도해요.
+for i in 1 2 3; do ./gradlew assembleDebug --no-daemon && break; [ "$i" = 3 ] && exit 1; echo "다시 시도 ($i)"; sleep 60; done
 echo "APK: android/app/build/outputs/apk/debug/app-debug.apk"
